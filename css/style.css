@@ -1,3 +1,4 @@
+/* 1. VARIABLES: los colores se definen una vez y se reutilizan */
 :root {
   --azul: #a9cdf0;
   --azul-claro: #e3f0fc;
@@ -8,51 +9,52 @@
   --radio: 18px;
 }
 
+/* 2. REGLAS GENERALES */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-
 body {
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
   color: var(--texto);
   background: var(--azul-claro);
   line-height: 1.6;
 }
-
 a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
 
-/* Cabecera */
-.logo span {
-  background: var(--azul);
-  padding: 0 8px;
-  border-radius: 10px;
+.solo-lectores {
+  position: absolute;
+  left: -9999px;
 }
-nav a {
-  margin-left: 20px;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 20px;
-  transition: .2s;
+
+/* 3. CABECERA */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--amarillo);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 6%;
+  border-bottom: 3px solid var(--azul);
 }
+.logo { font-size: 1.6rem; font-weight: 800; letter-spacing: 1px; color: var(--azul-oscuro); }
+.logo span { background: var(--azul); padding: 0 8px; border-radius: 10px; }
+nav a { margin-left: 12px; font-weight: 600; padding: 6px 12px; border-radius: 20px; transition: .2s; }
 nav a:hover { background: var(--azul); color: #fff; }
 
-/* Portada */
+/* 4. PORTADA */
 .hero {
   text-align: center;
   padding: 90px 6% 80px;
   background: linear-gradient(135deg, var(--azul) 0%, var(--amarillo-claro) 100%);
 }
-.hero h1 {
-  font-size: clamp(2.6rem, 8vw, 5rem);
-  color: var(--azul-oscuro);
-  letter-spacing: 2px;
-}
-.hero p {
-  max-width: 560px;
-  margin: 14px auto 28px;
-  font-size: 1.1rem;
-}
+.hero h1 { font-size: clamp(2.6rem, 8vw, 5rem); color: var(--azul-oscuro); letter-spacing: 2px; }
+.hero p { max-width: 560px; margin: 14px auto 28px; font-size: 1.1rem; }
 
-/* Botón */
+/* 5. BOTÓN */
 .btn {
   display: inline-block;
   background: var(--amarillo);
@@ -67,7 +69,7 @@ nav a:hover { background: var(--azul); color: #fff; }
 }
 .btn:hover { transform: translateY(-3px); background: #fff3b8; }
 
-/* Secciones */
+/* 6. SECCIONES Y TARJETAS */
 section { padding: 70px 6%; }
 section h2 {
   font-size: 2rem;
@@ -90,12 +92,13 @@ section h2 {
 }
 .card:hover { transform: translateY(-5px); }
 .card .img {
-  height: 140px;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
   border-radius: 12px;
-  background: var(--azul);
   margin-bottom: 14px;
 }
-.card:nth-child(even) .img { background: var(--amarillo); }
+.card a { font-weight: 700; color: var(--azul-oscuro); }
 .etiqueta {
   display: inline-block;
   font-size: .75rem;
@@ -106,57 +109,73 @@ section h2 {
   margin-bottom: 6px;
 }
 
-/* Artistas */
-#artistas { background: var(--amarillo-claro); }
-.artista { text-align: center; }
-.avatar {
-  <p>
-<img src="http://www.miweb.com/imagenes/html.gif"
-width="150" height="150" alt="Descripción imagen">
-</p;
-}
-
-/* Playlist */
-.playlist ul { list-style: none; max-width: 700px; }
-.playlist li {
-  display: flex;
-  justify-content: space-between;
+/* 7. ÁLBUM DEL MES */
+#album { background: var(--amarillo-claro); }
+.album-destacado {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 32px;
   align-items: center;
   background: #fff;
-  padding: 14px 20px;
+  border-radius: var(--radio);
+  padding: 24px;
+  box-shadow: 0 6px 16px rgba(63, 106, 150, .12);
+}
+.album-destacado img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
   border-radius: 14px;
-  margin-bottom: 12px;
+  border: 4px solid var(--amarillo);
+}
+.album-texto h3 { font-size: 1.8rem; color: var(--azul-oscuro); }
+.artista-nombre { font-weight: 700; margin-bottom: 10px; }
+.album-texto .btn { margin-top: 16px; }
+
+/* 8. RECOMENDACIONES */
+.lista-reco { list-style: none; max-width: 800px; }
+.lista-reco li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #fff;
+  padding: 14px 18px;
+  border-radius: 14px;
+  margin-bottom: 14px;
   border-left: 8px solid var(--amarillo);
 }
-.playlist li:nth-child(even) { border-left-color: var(--azul); }
-.playlist small { color: #6b7c8d; }
+.lista-reco li:nth-child(even) { border-left-color: var(--azul); }
+.lista-reco img { width: 80px; height: 80px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+.lista-reco div { flex: 1; }
 
-/* Newsletter */
+/* 9. NEWSLETTER */
 #newsletter { background: var(--azul); text-align: center; }
 #newsletter h2 { border-color: var(--amarillo); color: #fff; }
-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: center;
-  margin-top: 10px;
-}
-input[type=email] {
-  padding: 12px 20px;
-  border-radius: 30px;
-  border: none;
-  min-width: 260px;
-  font-size: 1rem;
-}
+form { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 10px; }
+input[type=email] { padding: 12px 20px; border-radius: 30px; border: none; min-width: 260px; font-size: 1rem; }
 
-/* Pie */
-footer {
-  text-align: center;
-  padding: 24px;
+/* 10. CONTACTO, MAPA Y REDES */
+.contacto-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 32px; }
+.contacto-grid h3 { color: var(--azul-oscuro); margin: 14px 0 6px; }
+.contacto-grid a { text-decoration: underline; }
+.redes { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.redes a {
+  display: inline-block;
   background: var(--amarillo);
-  font-size: .9rem;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  text-decoration: none;
 }
+.redes a:hover { background: var(--azul); color: #fff; }
+.mapa iframe { width: 100%; border-radius: var(--radio); }
 
-@media (max-width: 600px) {
-  nav a { margin-left: 6px; padding: 4px 8px; font-size: .9rem; }
+/* 11. PIE */
+footer { text-align: center; padding: 24px; background: var(--amarillo); font-size: .9rem; }
+
+/* 12. MÓVIL */
+@media (max-width: 700px) {
+  nav a { margin-left: 4px; padding: 4px 8px; font-size: .9rem; }
+  .album-destacado, .contacto-grid { grid-template-columns: 1fr; }
+  .lista-reco li { flex-wrap: wrap; }
 }
