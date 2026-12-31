@@ -21,12 +21,6 @@ body {
 a { color: inherit; text-decoration: none; }
 
 /* Cabecera */
-.logo {
-  font-size: 1.6rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: var(--azul-oscuro);
-}
 .logo span {
   background: var(--azul);
   padding: 0 8px;
