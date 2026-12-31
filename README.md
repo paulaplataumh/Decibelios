@@ -92,4 +92,3 @@
   <footer>© 2027 Decibelios · Hecho con amor a los nuevos sonidos</footer>
 
 </body>
-</html>
