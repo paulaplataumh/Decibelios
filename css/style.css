@@ -110,12 +110,10 @@ section h2 {
 #artistas { background: var(--amarillo-claro); }
 .artista { text-align: center; }
 .avatar {
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  background: var(--azul);
-  margin: 0 auto 12px;
-  border: 4px solid var(--amarillo);
+  <p>
+<img src="http://www.miweb.com/imagenes/html.gif"
+width="150" height="150" alt="Descripción imagen">
+</p;
 }
 
 /* Playlist */
