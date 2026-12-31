@@ -5,7 +5,6 @@
 <body>
 
   <header>
-    <a href="#" class="logo"><span>Decibelios</span></a>
     <nav>
       <a href="#novedades">Novedades</a>
       <a href="#artistas">Artistas</a>
